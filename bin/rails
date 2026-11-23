@@ -1,4 +1,7 @@
 #!/usr/bin/env ruby
 APP_PATH = File.expand_path("../config/application", __dir__)
 require_relative "../config/boot"
+if %w[server s].include?(ARGV.first)
+  abort "Sass build failed" unless system(Gem.ruby, File.expand_path("rake", __dir__), "dartsass:build")
+end
 require "rails/commands"

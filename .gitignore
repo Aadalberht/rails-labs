@@ -10,5 +10,6 @@
 /.github
 /public/assets
 /.DS_Store
+/app/assets/builds/*
 *.docx
 *.pdf
