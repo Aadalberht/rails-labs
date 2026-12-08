@@ -25,5 +25,7 @@ class UsersSignupTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".alert-success", "Welcome to the Sample App!"
     assert_select "h1", text: "New User"
+    assert_select ".account-menu a[href=?]", user_path(user)
+    assert_select "a[href=?]", login_path, count: 0
   end
 end
