@@ -51,6 +51,14 @@ footer {
 .gravatar { margin-right: 10px; }
 
 .signup-prompt { margin-top: 15px; }
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  font-weight: normal;
+  input { margin: 0; }
+}
 .account-menu {
   position: relative;
   summary {

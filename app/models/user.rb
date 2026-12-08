@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  attr_accessor :remember_token
+
   before_save { self.email = email.downcase }
 
   validates :name, presence: true, length: { maximum: 50 }
@@ -9,4 +11,33 @@ class User < ApplicationRecord
 
   has_secure_password
   validates :password, presence: true, length: { minimum: 6 }
+
+  def self.digest(token)
+    cost = ActiveModel::SecurePassword.min_cost ? BCrypt::Engine::MIN_COST : BCrypt::Engine.cost
+    BCrypt::Password.create(token, cost: cost)
+  end
+
+  def self.new_token
+    SecureRandom.urlsafe_base64
+  end
+
+  def remember
+    self.remember_token = self.class.new_token
+    update_attribute!(:remember_digest, self.class.digest(remember_token))
+    remember_digest
+  end
+
+  def session_token
+    remember_digest || remember
+  end
+
+  def authenticated?(token)
+    return false if remember_digest.blank? || token.blank?
+
+    BCrypt::Password.new(remember_digest).is_password?(token)
+  end
+
+  def forget
+    update_attribute!(:remember_digest, nil)
+  end
 end
