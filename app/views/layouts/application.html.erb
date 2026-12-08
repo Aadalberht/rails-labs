@@ -6,6 +6,9 @@
   <body>
     <%= render "layouts/header" %>
     <div class="container">
+      <% flash.each do |type, message| %>
+        <%= tag.div message, class: "alert alert-#{type}", role: "status" %>
+      <% end %>
       <%= yield %>
       <%= render "layouts/footer" %>
     </div>

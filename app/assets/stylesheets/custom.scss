@@ -39,3 +39,13 @@ footer {
   h1 { font-size: 2.3em; }
   footer small, footer ul { float: none; padding-left: 0; }
 }
+
+.account-form {
+  .form-control { margin-bottom: 15px; }
+  .btn { width: 100%; }
+}
+
+#error_explanation { color: #a94442; }
+.field_with_errors .form-control { border-color: #a94442; }
+.user-info h1 { font-size: 1.5em; letter-spacing: 0; text-align: left; }
+.gravatar { margin-right: 10px; }
